@@ -15,14 +15,11 @@ use serde::Deserialize;
 
 // Locate the shared reference vectors at RUNTIME (not via a compile-time
 // include_str!, which would make the whole crate fail to build when the
-// conformance repo is absent). Default: the algovoi-rfc9421-conformance repo
-// checked out alongside
-// this one, resolved from this crate's manifest dir so it is independent of
-// the
-// working directory. Override with ALGOVOI_REFERENCE_ECDSA_VECTORS. When
-// neither
-// resolves, the test skips rather than fails, so `cargo test` stays green
-// without that third checkout.
+// conformance checkout is absent). Default: algovoi-rfc9421-conformance checked
+// out alongside this one, resolved from this crate's manifest dir so it is
+// independent of the working directory. Override with
+// ALGOVOI_REFERENCE_ECDSA_VECTORS. When neither resolves, the test skips rather
+// than fails, so `cargo test` stays green without that sibling checkout.
 fn vectors_path() -> std::path::PathBuf {
     if let Ok(p) = std::env::var("ALGOVOI_REFERENCE_ECDSA_VECTORS") {
         return std::path::PathBuf::from(p);
