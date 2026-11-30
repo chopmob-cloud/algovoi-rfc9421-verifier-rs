@@ -82,3 +82,11 @@ Minimum supported Rust version: 1.74.
 ## Licence
 
 Apache-2.0. See `LICENSE` and `NOTICE`.
+
+## Related
+
+<!-- related:begin -->
+- [`algovoi-rfc9421-verifier`](https://github.com/chopmob-cloud/algovoi-rfc9421-verifier): the Python and TypeScript reference this port is byte-compared against
+- [`algovoi-rfc9421-verifier-go`](https://github.com/chopmob-cloud/algovoi-rfc9421-verifier-go): the Go RFC 9421 verifier, byte-parity with Python and TypeScript
+- [`algovoi-rfc9421-conformance`](https://github.com/chopmob-cloud/algovoi-rfc9421-conformance): the cross-language RFC 9421 conformance battery
+<!-- related:end -->
