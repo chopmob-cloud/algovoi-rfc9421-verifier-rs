@@ -29,10 +29,10 @@ jobs:
           repository: chopmob-cloud/algovoi-rfc9421-conformance
           path: _conformance
 
-      # the vector suites resolve reference vectors as a SIBLING of this checkout
-      # (../../ from the go package dir, ../../../ from the crate manifest dir), so
-      # the corpus checkout above is not enough on its own: place a second checkout
-      # of the same repo next to the workspace instead of inside it.
+      # the vector suites resolve their reference vectors as a SIBLING of this
+      # checkout (../../ from the Go package dir, ../../../ from the crate manifest
+      # dir), so the corpus checkout above is not enough on its own: check the same
+      # repo out next to the workspace instead of inside it.
       - uses: actions/checkout@v4
         with:
           repository: chopmob-cloud/algovoi-rfc9421-conformance
