@@ -62,12 +62,11 @@ cargo build --workspace
 cargo test --workspace
 ```
 
-The `shared_vectors` test reads reference vectors from the
-`algovoi-rfc9421-verifier-multilang` (private)
-repo at runtime, defaulting to a checkout alongside this one; override with
-`ALGOVOI_REFERENCE_ECDSA_VECTORS`. When that repo is absent (as in CI) the test
-**skips** rather than failing the build, so `cargo test --workspace` stays green
-without a third checkout.
+The `shared_vectors` test reads reference vectors from
+[`algovoi-rfc9421-conformance`](https://github.com/chopmob-cloud/algovoi-rfc9421-conformance)
+(`vectors/`) at runtime, defaulting to a checkout alongside this one; override
+with `ALGOVOI_REFERENCE_ECDSA_VECTORS`. CI checks that repo out as a sibling, so
+the test runs against the real vectors instead of skipping.
 
 To run the conformance battery against the signed corpus, check out
 `algovoi-rfc9421-conformance` and point `ALGOVOI_NEGATIVE_V1` at

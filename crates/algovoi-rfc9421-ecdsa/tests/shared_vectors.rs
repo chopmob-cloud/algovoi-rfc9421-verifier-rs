@@ -15,17 +15,17 @@ use serde::Deserialize;
 
 // Locate the shared reference vectors at RUNTIME (not via a compile-time
 // include_str!, which would make the whole crate fail to build when the
-// multilang repo is absent). Default: the multilang repo checked out alongside
-// this one, resolved from this crate's manifest dir so it is independent of the
-// working directory. Override with ALGOVOI_REFERENCE_ECDSA_VECTORS. When neither
-// resolves, the test skips rather than fails, so `cargo test` stays green
-// without that third checkout.
+// conformance checkout is absent). Default: algovoi-rfc9421-conformance checked
+// out alongside this one, resolved from this crate's manifest dir so it is
+// independent of the working directory. Override with
+// ALGOVOI_REFERENCE_ECDSA_VECTORS. When neither resolves, the test skips rather
+// than fails, so `cargo test` stays green without that sibling checkout.
 fn vectors_path() -> std::path::PathBuf {
     if let Ok(p) = std::env::var("ALGOVOI_REFERENCE_ECDSA_VECTORS") {
         return std::path::PathBuf::from(p);
     }
     std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join("../../../algovoi-rfc9421-verifier-multilang/vectors/reference_ecdsa_v0.json")
+        .join("../../../algovoi-rfc9421-conformance/vectors/reference_ecdsa_v0.json")
 }
 
 #[derive(Debug, Deserialize)]

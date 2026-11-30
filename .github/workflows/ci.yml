@@ -29,13 +29,20 @@ jobs:
           repository: chopmob-cloud/algovoi-rfc9421-conformance
           path: _conformance
 
+      # The vector suites resolve their reference vectors one level ABOVE the
+      # package dir (../../ from verifier/, ../../../ from the crate manifest dir),
+      # i.e. beside the workspace, so the _conformance checkout above does not
+      # satisfy them. actions/checkout refuses a path outside the workspace
+      # ("not under ..."), so clone the corpus repo in as a sibling explicitly.
+      - name: check out conformance corpus as a sibling
+        run: git clone --depth 1 --branch main https://github.com/chopmob-cloud/algovoi-rfc9421-conformance.git ../algovoi-rfc9421-conformance
+
       - uses: dtolnay/rust-toolchain@stable
 
       # Full workspace. The negative battery runs against the signed v3 corpus
       # (all seven sections incl. rsa_verify); the shared_vectors test reads
-      # reference vectors from the separate algovoi-rfc9421-verifier-multilang
-      # repo at runtime, and since that repo is not checked out here it skips
-      # cleanly rather than failing the build. Every self-contained test runs.
+      # reference vectors from algovoi-rfc9421-conformance checked out as a
+      # sibling above, so it runs rather than skipping.
       - name: cargo test (full workspace; rfc9421_negative v3 against the signed corpus)
         env:
           ALGOVOI_NEGATIVE_V1: ${{ github.workspace }}/_conformance/corpus/rfc9421_negative_v3/rfc9421_negative_v3.json
