@@ -29,14 +29,13 @@ jobs:
           repository: chopmob-cloud/algovoi-rfc9421-conformance
           path: _conformance
 
-      # the vector suites resolve their reference vectors as a SIBLING of this
-      # checkout (../../ from the Go package dir, ../../../ from the crate manifest
-      # dir), so the corpus checkout above is not enough on its own: check the same
-      # repo out next to the workspace instead of inside it.
-      - uses: actions/checkout@v4
-        with:
-          repository: chopmob-cloud/algovoi-rfc9421-conformance
-          path: ../algovoi-rfc9421-conformance
+      # The vector suites resolve their reference vectors one level ABOVE the
+      # package dir (../../ from verifier/, ../../../ from the crate manifest dir),
+      # i.e. beside the workspace, so the _conformance checkout above does not
+      # satisfy them. actions/checkout refuses a path outside the workspace
+      # ("not under ..."), so clone the corpus repo in as a sibling explicitly.
+      - name: check out conformance corpus as a sibling
+        run: git clone --depth 1 --branch main https://github.com/chopmob-cloud/algovoi-rfc9421-conformance.git ../algovoi-rfc9421-conformance
 
       - uses: dtolnay/rust-toolchain@stable
 
